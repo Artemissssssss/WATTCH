@@ -1,3 +1,4 @@
+
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
 
 /* =========================================================
@@ -43,54 +44,67 @@
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes fade {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
 @keyframes slide-in-left {
   from { opacity: 0; transform: translateX(-18px); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes fade-down {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes pop {
   from { opacity: 0; transform: scale(0.4); }
   to { opacity: 1; transform: scale(1); }
 }
+
 @keyframes ring-pulse {
   0% { transform: scale(1); opacity: 0.7; }
   70%, 100% { transform: scale(1.6); opacity: 0; }
 }
+
 @keyframes dot-pulse {
   0% { box-shadow: 0 0 0 0 rgba(102, 187, 106, 0.55); }
   70%, 100% { box-shadow: 0 0 0 7px rgba(102, 187, 106, 0); }
 }
+
 @keyframes shimmer {
   from { background-position: 120% 0; }
   to { background-position: -120% 0; }
 }
+
 @keyframes bar-grow {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
+
 @keyframes row-in {
   from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes eq {
   0%, 100% { transform: scaleY(0.55); }
   50% { transform: scaleY(1); }
 }
+
 @keyframes drift {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(28px, 22px, 0) scale(1.08); }
 }
+
 @keyframes login-in {
   from { opacity: 0; transform: translateY(22px) scale(0.985); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20% { transform: translateX(-6px); }
@@ -98,22 +112,27 @@
   60% { transform: translateX(-3px); }
   80% { transform: translateX(2px); }
 }
+
 @keyframes modal-pop {
   from { opacity: 0; transform: translateY(16px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes meter-run {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(260%); }
 }
+
 @keyframes zap-charge {
   0%, 100% { transform: scale(1); filter: brightness(1); }
   50% { transform: scale(1.14); filter: brightness(1.15); }
 }
+
 @keyframes splash-in {
   from { opacity: 0; transform: translateY(10px) scale(0.96); }
   to { opacity: 1; transform: none; }
 }
+
 @keyframes label-breathe {
   0%, 100% { opacity: 0.55; }
   50% { opacity: 1; }
@@ -276,11 +295,12 @@
   animation: spin 0.9s linear infinite;
 }
 
-/* ---------- Page entrance (keyed wrapper in DashboardPage) ---------- */
+/* ---------- Page entrance ---------- */
 
 .page-enter > * {
   animation: rise 0.55s var(--ease-out) backwards;
 }
+
 .page-enter > *:nth-child(1) { animation-delay: 0ms; }
 .page-enter > *:nth-child(2) { animation-delay: 70ms; }
 .page-enter > *:nth-child(3) { animation-delay: 140ms; }
@@ -329,6 +349,7 @@
 .stats-grid > .stat-card {
   animation: rise 0.6s var(--ease-out) backwards;
 }
+
 .stats-grid > .stat-card:nth-child(1) { animation-delay: 40ms; }
 .stats-grid > .stat-card:nth-child(2) { animation-delay: 110ms; }
 .stats-grid > .stat-card:nth-child(3) { animation-delay: 180ms; }
@@ -400,6 +421,7 @@
   animation-delay: 300ms;
   border-radius: 8px 8px 0 0;
 }
+
 .usage-chart-column:nth-child(2) .usage-chart-bar { animation-delay: 370ms; }
 .usage-chart-column:nth-child(3) .usage-chart-bar { animation-delay: 440ms; }
 .usage-chart-column:nth-child(4) .usage-chart-bar { animation-delay: 510ms; }
@@ -428,6 +450,7 @@
 .invite-table tbody tr {
   animation: row-in 0.45s var(--ease-out) backwards;
 }
+
 .data-table tbody tr:nth-child(1), .invite-table tbody tr:nth-child(1) { animation-delay: 120ms; }
 .data-table tbody tr:nth-child(2), .invite-table tbody tr:nth-child(2) { animation-delay: 165ms; }
 .data-table tbody tr:nth-child(3), .invite-table tbody tr:nth-child(3) { animation-delay: 210ms; }
@@ -438,6 +461,7 @@
 .data-table tbody tr:nth-child(8), .invite-table tbody tr:nth-child(8) { animation-delay: 435ms; }
 .data-table tbody tr:nth-child(9), .invite-table tbody tr:nth-child(9) { animation-delay: 480ms; }
 .data-table tbody tr:nth-child(10), .invite-table tbody tr:nth-child(10) { animation-delay: 525ms; }
+
 .data-table tbody tr:nth-child(n + 11),
 .invite-table tbody tr:nth-child(n + 11) {
   animation-delay: 570ms;
@@ -526,6 +550,7 @@
 .room-grid > .room-card {
   animation: rise 0.55s var(--ease-out) backwards;
 }
+
 .room-grid > .room-card:nth-child(1) { animation-delay: 45ms; }
 .room-grid > .room-card:nth-child(2) { animation-delay: 90ms; }
 .room-grid > .room-card:nth-child(3) { animation-delay: 135ms; }
@@ -925,6 +950,7 @@
   animation: eq 2.8s ease-in-out infinite;
   background: linear-gradient(180deg, rgba(165, 214, 167, 0.85), rgba(165, 214, 167, 0.3));
 }
+
 .energy-bars span:nth-child(1) { animation-delay: 0ms; }
 .energy-bars span:nth-child(2) { animation-delay: 110ms; }
 .energy-bars span:nth-child(3) { animation-delay: 220ms; }
@@ -977,6 +1003,299 @@
   .skeleton-chart { gap: 8px; height: 150px; }
 }
 
+/* ---------- Change Password Page ---------- */
+/* All rules in this section are scoped to this page only. */
+
+.change-password-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.change-password-page .login-layout {
+  width: min(100%, 1200px);
+  min-height: min(100vh, 780px);
+  min-height: min(100svh, 780px);
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.change-password-page .brand-panel,
+.change-password-page .form-panel {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.change-password-page .form-panel {
+  justify-content: center;
+  padding: clamp(18px, 3.5vh, 38px) clamp(24px, 4vw, 58px);
+}
+
+.change-password-page .form-content {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+}
+
+.change-password-page .form-heading {
+  margin-bottom: clamp(14px, 2.5vh, 25px);
+}
+
+.change-password-page .form-heading h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+
+.change-password-page .user-account-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: -8px 0 23px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  background: rgba(22, 163, 74, 0.035);
+}
+
+.change-password-page .user-account-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: rgba(22, 163, 74, 0.12);
+  color: #16834b;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.change-password-page .user-account-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.change-password-page .user-account-details strong,
+.change-password-page .user-account-details span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.change-password-page .user-account-details strong {
+  color: var(--text-primary, #17251e);
+  font-size: 12px;
+}
+
+.change-password-page .user-account-details span {
+  color: var(--text-secondary, #89968d);
+  font-size: 11px;
+}
+
+.change-password-page .user-account-shield {
+  flex-shrink: 0;
+  color: #16834b;
+}
+
+.change-password-page .login-form label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.change-password-page .login-form .input-wrap {
+  margin-bottom: clamp(10px, 1.6vh, 16px);
+}
+
+.change-password-page .login-form .input-wrap input {
+  min-width: 0;
+  height: clamp(42px, 5.5vh, 49px);
+}
+
+.change-password-page .login-form .input-wrap input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.change-password-page .password-strength {
+  margin: -5px 0 18px;
+}
+
+.change-password-page .password-strength-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+  color: var(--text-secondary, #89968d);
+  font-size: 10px;
+}
+
+.change-password-page .password-strength-heading strong {
+  color: #16834b;
+}
+
+.change-password-page .password-strength-bars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.change-password-page .password-strength-bars span {
+  height: 4px;
+  border-radius: 10px;
+  background: #e5eae6;
+}
+
+.change-password-page .password-strength-bars span.active {
+  background: #159451;
+}
+
+.change-password-page .password-hint {
+  margin-top: 7px;
+  color: var(--text-secondary, #89968d);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.change-password-page .password-match {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -7px 0 15px;
+  font-size: 11px;
+}
+
+.change-password-page .password-match.matched {
+  color: #16834b;
+}
+
+.change-password-page .password-match.not-matched {
+  color: #b54735;
+}
+
+.change-password-page .form-security {
+  margin-top: clamp(12px, 2vh, 20px);
+}
+
+.change-password-page .password-signout {
+  display: block;
+  margin: 16px auto 0;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #89968d);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.change-password-page .password-signout:hover {
+  color: #b42318;
+}
+
+.change-password-page .form-footer {
+  margin-top: auto;
+}
+
+/* ---------- Short laptop screens ---------- */
+
+@media (min-width: 761px) and (max-height: 800px) {
+  .change-password-page .login-layout {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .change-password-page .brand-panel {
+    padding-top: 25px;
+    padding-bottom: 25px;
+  }
+
+  .change-password-page .brand-content {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .change-password-page .brand-content h1 {
+    font-size: clamp(27px, 3vw, 36px);
+  }
+
+  .change-password-page .energy-card {
+    margin-top: 20px;
+  }
+
+  .change-password-page .form-panel {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .change-password-page .form-heading {
+    margin-bottom: 13px;
+  }
+
+  .change-password-page .form-heading h2 {
+    font-size: 25px;
+  }
+
+  .change-password-page .user-account-info {
+    margin-bottom: 12px;
+    padding: 9px 12px;
+  }
+
+  .change-password-page .login-form .input-wrap {
+    margin-bottom: 10px;
+  }
+
+  .change-password-page .password-strength {
+    margin-bottom: 10px;
+  }
+
+  .change-password-page .password-signout {
+    margin-top: 9px;
+  }
+
+  .change-password-page .form-security {
+    margin-top: 10px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 760px) {
+  .change-password-page {
+    padding: 16px;
+  }
+
+  .change-password-page .login-layout {
+    min-height: auto;
+    height: auto;
+  }
+
+  .change-password-page .form-panel {
+    padding: 24px 20px;
+  }
+
+  .change-password-page .form-content {
+    max-width: 480px;
+  }
+
+  .change-password-page .user-account-info {
+    margin-top: -5px;
+  }
+}
+
+/* ---------- Very small screens ---------- */
+
+@media (max-width: 380px) {
+  .change-password-page .form-panel {
+    padding: 20px 15px;
+  }
+
+  .change-password-page .form-heading h2 {
+    font-size: 23px;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -996,3 +1315,4 @@
     transform: none;
   }
 }
+

@@ -1,10 +1,13 @@
+
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../services/firebase/firebase";
+
 import {
   getUserProfile,
   signOutCurrentUser,
 } from "../services/authService";
+
 import { SUPER_ADMIN_UID } from "../utils/constants";
 
 export function useAuth() {
@@ -22,6 +25,7 @@ export function useAuth() {
       setSessionVersion((current) => current + 1);
       setAuthLoading(true);
       setAdmin(null);
+      setMessage("");
 
       if (!user) {
         setAdmin(null);
@@ -31,10 +35,12 @@ export function useAuth() {
 
       try {
         const profile = await getUserProfile(user.uid);
+
         if (!active) return;
 
         if (!profile) {
           await signOutCurrentUser();
+
           if (!active) return;
 
           setAdmin(null);
@@ -44,17 +50,34 @@ export function useAuth() {
         }
 
         const isSuperAdmin = user.uid === SUPER_ADMIN_UID;
+
+        // Only Super Admin and household administrators are allowed.
         if (
           (!isSuperAdmin && profile.role !== "admin") ||
           typeof profile.householdId !== "string" ||
           !profile.householdId.trim()
         ) {
           await signOutCurrentUser();
+
           if (!active) return;
 
           setAdmin(null);
           setMessage(
             "This account does not have WATTCH administrator access."
+          );
+          setAuthLoading(false);
+          return;
+        }
+
+        // Reject deactivated administrator accounts.
+        if (!isSuperAdmin && profile.active === false) {
+          await signOutCurrentUser();
+
+          if (!active) return;
+
+          setAdmin(null);
+          setMessage(
+            "Your administrator account has been deactivated. Contact the Super Admin."
           );
           setAuthLoading(false);
           return;
@@ -66,6 +89,12 @@ export function useAuth() {
           email: user.email || "",
           householdId: profile.householdId,
           isSuperAdmin,
+
+          // Super Admin does not need to change password.
+          // Newly created administrators must change their password.
+          mustChangePassword: isSuperAdmin
+            ? false
+            : profile.mustChangePassword === true,
         });
 
         setMessage("");
@@ -73,15 +102,26 @@ export function useAuth() {
       } catch (error) {
         console.error("Admin verification failed:", error);
 
-        await signOutCurrentUser();
+        if (!active) return;
+
+        try {
+          await signOutCurrentUser();
+        } catch (signOutError) {
+          console.error("Sign-out failed:", signOutError);
+        }
+
         if (!active) return;
 
         setAdmin(null);
+
         setMessage(
           error.code === "permission-denied"
             ? "Permission denied while verifying your administrator profile. Check your Firestore security rules."
-            : `Unable to verify administrator access: ${error.message || "Please try again."}`
+            : `Unable to verify administrator access: ${
+                error.message || "Please try again."
+              }`
         );
+
         setAuthLoading(false);
       }
     });
