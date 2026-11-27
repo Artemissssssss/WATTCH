@@ -1,0 +1,33 @@
+WATTCH build-fix notes
+======================
+
+Applied fixes for the Kotlin errors in the supplied build log:
+
+1. navigation/Screen.kt
+   - Removed unavailable BarChart, Devices, and ReceiptLong icon references.
+   - Replaced them with Material icons already available in the project's current dependencies:
+     Info, Settings, and DateRange.
+
+2. ui/screens/appliances/AppliancesScreen.kt
+   - Added the missing androidx.compose.foundation.layout.size import.
+
+3. ui/screens/dashboard/DashboardComponents.kt
+   - Replaced the unavailable Bolt icon with the available Info icon.
+
+4. ui/screens/dashboard/DashboardViewModel.kt
+   - BillEstimate does not expose dueDate. The dashboard due date is now calculated from
+     the current month's end date plus BILL_DUE_DAYS_AFTER_PERIOD, matching BillRecord's
+     existing due-date rule.
+
+No new icon dependency was added. This avoids relying on a dependency download just to fix
+the unresolved icon symbols.
+
+Verification:
+- Checked the changed source files and confirmed the old unresolved symbol references
+  were removed.
+- Attempted ./gradlew :app:compileDebugKotlin --offline, but this environment does not
+  have the Gradle 8.7 distribution cached and cannot access services.gradle.org.
+- Therefore a successful Gradle compile is NOT claimed.
+
+The machine-specific local.properties file was excluded. Android Studio will regenerate
+it for the local Android SDK when the project is opened.

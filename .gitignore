@@ -1,0 +1,42 @@
+# ===== Secrets / API keys =====
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+google-services.json
+**/google-services.json
+local.properties
+**/local.properties
+*.jks
+*.keystore
+*.pem
+*.p12
+*serviceAccount*.json
+*firebase-adminsdk*.json
+functions/.env*
+functions/.runtimeconfig.json
+
+# ===== Dependencies / build output =====
+node_modules/
+**/node_modules/
+dist/
+dist-ssr/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+.firebase/
+
+# ===== IDE / OS / logs =====
+.idea/
+**/.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+*.log
+project-structure.txt
