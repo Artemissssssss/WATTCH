@@ -1,4 +1,3 @@
-
 package com.wattch.app.ui.screens.attendance
 
 import android.app.Application
@@ -160,10 +159,16 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             else -> "—"
         }
 
-        val checkOutText = todayCheckout
-            ?.checkOutMillis
-            ?.toTimeText()
-            ?: "—"
+        // While a stay is active (including a re-check-in after an earlier
+        // checkout today), there is no checkout time for the current stay.
+        val checkOutText = if (activeStay != null) {
+            "—"
+        } else {
+            todayCheckout
+                ?.checkOutMillis
+                ?.toTimeText()
+                ?: "—"
+        }
 
         /*
          * Build attendance history by calendar day.
@@ -253,10 +258,15 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
                             date = day,
                             dayLabel = day.format(dayFormatter),
                             timeText = timeText,
-                            status = if (day == today && isActive) {
-                                EntryStatus.CHECKED_IN
-                            } else {
-                                EntryStatus.PRESENT
+                            status = when {
+                                day == today && isActive ->
+                                    EntryStatus.CHECKED_IN
+
+                                // Today's stay already ended, so the user is out.
+                                day == today ->
+                                    EntryStatus.CHECKED_OUT
+
+                                else -> EntryStatus.PRESENT
                             }
                         )
                     }
@@ -284,7 +294,8 @@ class AttendanceViewModel(application: Application) : AndroidViewModel(applicati
             checkOutText = checkOutText,
             totalPresent = entries.count {
                 it.status == EntryStatus.PRESENT ||
-                        it.status == EntryStatus.CHECKED_IN
+                        it.status == EntryStatus.CHECKED_IN ||
+                        it.status == EntryStatus.CHECKED_OUT
             },
             totalAbsent = entries.count {
                 it.status == EntryStatus.ABSENT

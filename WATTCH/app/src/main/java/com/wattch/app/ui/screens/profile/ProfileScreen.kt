@@ -221,7 +221,7 @@ private fun ProfileHeader(
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .shadow(2.dp, CircleShape)
                 .clip(CircleShape)
                 .background(ProfileSurface)
@@ -230,7 +230,7 @@ private fun ProfileHeader(
         ) {
             IconButton(
                 onClick = onBack,
-                modifier = Modifier.size(40.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,

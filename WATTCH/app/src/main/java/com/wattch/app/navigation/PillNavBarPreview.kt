@@ -14,12 +14,12 @@ import androidx.compose.ui.unit.dp
 // Delete this file if the project does not include ui-tooling-preview.
 
 @Composable
-private fun NavBarPreviewContent(dark: Boolean, selected: Screen) {
+private fun NavBarPreviewContent(selected: Screen) {
     Box(
         Modifier
             .fillMaxWidth()
             .height(140.dp)
-            .background(if (dark) Color(0xFF0D1B17) else Color(0xFFF6F8F6))
+            .background(Color(0xFFF6F8F6))
     ) {
         PillNavBar(
             tabs = Screen.bottomTabs,
@@ -33,16 +33,8 @@ private fun NavBarPreviewContent(dark: Boolean, selected: Screen) {
 
 @Preview(name = "Light - Home", showBackground = true)
 @Composable
-private fun PillNavBarLightHome() = NavBarPreviewContent(dark = false, selected = Screen.Dashboard)
+private fun PillNavBarLightHome() = NavBarPreviewContent(selected = Screen.Dashboard)
 
 @Preview(name = "Light - centre", showBackground = true)
 @Composable
-private fun PillNavBarLightCentre() = NavBarPreviewContent(dark = false, selected = Screen.Appliances)
-
-@Preview(name = "Dark - Billing", showBackground = true)
-@Composable
-private fun PillNavBarDarkBilling() = NavBarPreviewContent(dark = true, selected = Screen.Billing)
-
-@Preview(name = "Dark - centre", showBackground = true, fontScale = 1.6f)
-@Composable
-private fun PillNavBarDarkCentre() = NavBarPreviewContent(dark = true, selected = Screen.Appliances)
+private fun PillNavBarLightCentre() = NavBarPreviewContent(selected = Screen.Appliances)

@@ -1,4 +1,3 @@
-
 package com.wattch.app.ui.screens.attendance
 
 import java.time.LocalDate
@@ -6,6 +5,7 @@ import java.time.LocalDate
 enum class EntryStatus(val label: String) {
     PRESENT("Present"),
     CHECKED_IN("Checked in"),
+    CHECKED_OUT("Checked out"),
     NO_CHECKOUT("No check-out"),
     ABSENT("Absent")
 }

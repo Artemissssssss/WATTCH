@@ -7,7 +7,6 @@ import com.wattch.app.WattchApplication
 import com.wattch.app.data.AppSettings
 import com.wattch.app.data.ChangePasswordResult
 import com.wattch.app.data.NotificationPrefs
-import com.wattch.app.data.ThemeMode
 import com.wattch.app.ui.screens.auth.AuthValidation
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -45,9 +44,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     val email: String get() = auth.currentUser?.email.orEmpty()
 
-    // ---- appearance and notifications ----
+    // ---- notifications ----
 
-    fun setThemeMode(mode: ThemeMode) = settingsRepository.setThemeMode(mode)
     fun setNotifications(transform: (NotificationPrefs) -> NotificationPrefs) = settingsRepository.setNotifications(transform)
 
     // ---- change password ----

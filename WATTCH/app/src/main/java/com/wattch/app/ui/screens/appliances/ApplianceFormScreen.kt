@@ -1,4 +1,3 @@
-
 package com.wattch.app.ui.screens.appliances
 
 import androidx.compose.ui.text.input.KeyboardType
@@ -24,6 +23,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,8 +85,11 @@ fun ApplianceFormScreen(
         }
     }
 
-    LaunchedEffect(state.isEdit, state.isLoading, state.name) {
-        if (!state.isEdit && !state.isLoading && state.name.isBlank()) {
+    var defaultApplied by rememberSaveable { mutableStateOf(false) }
+
+    LaunchedEffect(state.isEdit, state.isLoading) {
+        if (!defaultApplied && !state.isEdit && !state.isLoading && state.name.isBlank()) {
+            defaultApplied = true
             viewModel.applySuggestion(
                 ApplianceSuggestion(
                     name = "Electric Stand Fan",

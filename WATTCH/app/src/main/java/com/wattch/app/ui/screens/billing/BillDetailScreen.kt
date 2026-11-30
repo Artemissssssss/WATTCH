@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -281,14 +282,14 @@ private fun BillDetailHeader(
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .shadow(
                     elevation = 2.dp,
                     shape = CircleShape
                 )
                 .clip(CircleShape)
                 .background(BillSurface)
-                .clickable(onClick = onBack),
+                .clickable(role = Role.Button, onClickLabel = "Back to billing", onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
             Icon(

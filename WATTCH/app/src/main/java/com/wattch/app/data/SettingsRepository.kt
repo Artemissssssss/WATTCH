@@ -1,4 +1,3 @@
-
 package com.wattch.app.data
 
 import android.content.Context
@@ -8,12 +7,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class ThemeMode(val label: String, val description: String) {
-    LIGHT("Light", "Always use the light theme"),
-    DARK("Dark", "Always use the dark theme"),
-    SYSTEM("System", "Follow your phone's setting")
-}
-
 data class NotificationPrefs(
     val billReminders: Boolean = true,
     val highUsageAlerts: Boolean = true,
@@ -22,7 +15,6 @@ data class NotificationPrefs(
 )
 
 data class AppSettings(
-    val themeMode: ThemeMode = ThemeMode.LIGHT,
     val notifications: NotificationPrefs = NotificationPrefs()
 )
 
@@ -59,11 +51,6 @@ class SettingsRepository(context: Context) {
 
     init {
         auth.addAuthStateListener(authListener)
-    }
-
-    fun setThemeMode(mode: ThemeMode) {
-        prefs.edit().putString(KEY_THEME, mode.name).apply()
-        _settings.value = _settings.value.copy(themeMode = mode)
     }
 
     fun setNotifications(transform: (NotificationPrefs) -> NotificationPrefs) {
@@ -124,12 +111,7 @@ class SettingsRepository(context: Context) {
     private fun loadLocalSettings(): AppSettings {
         val defaults = NotificationPrefs()
 
-        val mode = ThemeMode.entries.firstOrNull {
-            it.name == prefs.getString(KEY_THEME, null)
-        } ?: ThemeMode.LIGHT
-
         return AppSettings(
-            themeMode = mode,
             notifications = NotificationPrefs(
                 billReminders = prefs.getBoolean(KEY_BILL, defaults.billReminders),
                 highUsageAlerts = prefs.getBoolean(KEY_USAGE, defaults.highUsageAlerts),
@@ -147,7 +129,6 @@ class SettingsRepository(context: Context) {
 
     private companion object {
         const val PREFS_NAME = "wattch_settings"
-        const val KEY_THEME = "theme_mode"
         const val KEY_BILL = "notify_bills"
         const val KEY_USAGE = "notify_usage"
         const val KEY_ATTENDANCE = "notify_attendance"

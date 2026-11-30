@@ -285,7 +285,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
     ) {
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .shadow(2.dp, CircleShape)
                 .clip(CircleShape)
                 .background(SettingsSurface)
@@ -294,7 +294,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
         ) {
             IconButton(
                 onClick = onBack,
-                modifier = Modifier.size(40.dp)
+                modifier = Modifier.size(48.dp)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,

@@ -1,7 +1,5 @@
-
 package com.wattch.app.ui.screens.attendance
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,7 +25,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -158,10 +155,10 @@ private fun TodayCard(
     onCheckIn: () -> Unit,
     onCheckOut: () -> Unit
 ) {
-    // isPresent means a record exists for today.
-    // A missing checkout time means the user is still checked in.
-    val isCheckedIn = state.isPresent && state.checkOutText == "—"
-    val isCheckedOut = state.isPresent && state.checkOutText != "—"
+    // isPresent means there is an active (open) stay right now.
+    // Checked out means no active stay, but a stay ended today.
+    val isCheckedIn = state.isPresent
+    val isCheckedOut = !state.isPresent && state.checkOutText != "—"
 
     val statusColor = when {
         isCheckedIn -> StatusPaid
@@ -230,7 +227,7 @@ private fun TodayCard(
                                 "Room occupancy logged for today"
 
                             isCheckedOut ->
-                                "Your attendance has been completed"
+                                "You've checked out. Check in again when you return"
 
                             else ->
                                 "Check in when you arrive at your room"
@@ -300,34 +297,6 @@ private fun TodayCard(
                     }
                 }
 
-                isCheckedOut -> {
-                    OutlinedButton(
-                        onClick = {},
-                        enabled = false,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp),
-                        shape = RoundedCornerShape(50),
-                        border = BorderStroke(
-                            1.dp,
-                            MaterialTheme.colorScheme.outline
-                        ),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            disabledContentColor = StatusPaid
-                        )
-                    ) {
-                        Icon(
-                            Icons.Default.CheckCircle,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp)
-                        )
-
-                        Spacer(Modifier.width(8.dp))
-
-                        Text("Attendance completed")
-                    }
-                }
-
                 else -> {
                     Button(
                         onClick = onCheckIn,
@@ -356,7 +325,7 @@ private fun TodayCard(
 
                             Spacer(Modifier.width(8.dp))
 
-                            Text("Check in")
+                            Text(if (isCheckedOut) "Check in again" else "Check in")
                         }
                     }
                 }
@@ -428,6 +397,9 @@ private fun HistoryRow(entry: HistoryEntry) {
     val color = when (entry.status) {
         EntryStatus.PRESENT,
         EntryStatus.CHECKED_IN -> StatusPaid
+
+        EntryStatus.CHECKED_OUT ->
+            MaterialTheme.colorScheme.onSurfaceVariant
 
         EntryStatus.NO_CHECKOUT -> StatusPending
 
