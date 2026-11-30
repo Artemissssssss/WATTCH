@@ -28,7 +28,6 @@ data class ApplianceFormState(
     val isEdit: Boolean = false,
     val notFound: Boolean = false,
     val isLoading: Boolean = false,
-
     val name: String = "",
     val category: ApplianceCategory? = null,
     val wattage: String = "",
@@ -36,9 +35,7 @@ data class ApplianceFormState(
     val hours: String = "",
     val days: String = "30",
     val description: String = "",
-
     val ownership: ApplianceOwnership = ApplianceOwnership.PERSONAL,
-
     val nameError: String? = null,
     val categoryError: String? = null,
     val wattageError: String? = null,
@@ -46,13 +43,10 @@ data class ApplianceFormState(
     val hoursError: String? = null,
     val daysError: String? = null,
     val descriptionError: String? = null,
-
     val saveError: String? = null,
     val submitted: Boolean = false,
     val isSaving: Boolean = false
 ) {
-
-    // Live estimated monthly kWh.
     val estimatedKwh: Double?
         get() {
             if (
@@ -85,7 +79,6 @@ class ApplianceFormViewModel(
     private val repository =
         getApplication<WattchApplication>().applianceRepository
 
-    // Composite appliance key.
     private val editKey: String? =
         savedStateHandle.get<String>("id")
 
@@ -113,8 +106,6 @@ class ApplianceFormViewModel(
         }
     }
 
-    // LOAD EXISTING APPLIANCE
-
     private fun loadAppliance(key: String) {
         viewModelScope.launch {
             try {
@@ -132,7 +123,6 @@ class ApplianceFormViewModel(
                 } else {
                     _uiState.value = appliance.toFormState()
                 }
-
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -158,8 +148,6 @@ class ApplianceFormViewModel(
         description = description,
         ownership = ownership
     )
-
-    // INPUT HANDLERS
 
     fun onNameChange(v: String) = _uiState.update {
         it.copy(
@@ -245,9 +233,6 @@ class ApplianceFormViewModel(
         )
     }
 
-    // OWNERSHIP
-    // Ownership cannot be changed after an appliance is created.
-
     fun onOwnershipChange(value: ApplianceOwnership) {
         _uiState.update { current ->
             if (current.isEdit) {
@@ -260,8 +245,6 @@ class ApplianceFormViewModel(
             }
         }
     }
-
-    // APPLIANCE SUGGESTIONS
 
     fun applySuggestion(s: ApplianceSuggestion) = _uiState.update {
         it.copy(
@@ -280,8 +263,6 @@ class ApplianceFormViewModel(
             saveError = null
         )
     }
-
-    // SAVE APPLIANCE
 
     fun save() {
         val s = _uiState.value
@@ -337,9 +318,6 @@ class ApplianceFormViewModel(
             daysPerMonth = s.days.trim().toInt(),
             description = s.description.trim(),
             ownership = s.ownership
-
-            // Room and tenant assignments are handled
-            // automatically by ApplianceRepository.
         )
 
         _uiState.update {
@@ -368,7 +346,6 @@ class ApplianceFormViewModel(
                 }
 
                 _saved.emit(Unit)
-
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -382,8 +359,6 @@ class ApplianceFormViewModel(
             }
         }
     }
-
-    // Keeps digits and one decimal separator.
 
     private fun limitDecimal(raw: String): String {
         val cleaned = raw.replace(',', '.')

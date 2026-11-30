@@ -1,7 +1,6 @@
 
 package com.wattch.app.navigation
 
-import com.wattch.app.ui.components.WattchLoadingScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -19,33 +18,34 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.wattch.app.WattchApplication
-import com.wattch.app.data.AuthState
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.wattch.app.WattchApplication
+import com.wattch.app.data.AuthState
+import com.wattch.app.ui.components.WattchLoadingScreen
 import com.wattch.app.ui.screens.appliances.ApplianceDetailScreen
 import com.wattch.app.ui.screens.appliances.ApplianceFormScreen
 import com.wattch.app.ui.screens.appliances.AppliancesScreen
 import com.wattch.app.ui.screens.attendance.AttendanceScreen
+import com.wattch.app.ui.screens.auth.LoginScreen
+import com.wattch.app.ui.screens.auth.RegisterScreen
 import com.wattch.app.ui.screens.billing.BillDetailScreen
 import com.wattch.app.ui.screens.billing.BillingScreen
 import com.wattch.app.ui.screens.consumption.ConsumptionScreen
 import com.wattch.app.ui.screens.dashboard.DashboardScreen
-import com.wattch.app.ui.screens.auth.LoginScreen
-import com.wattch.app.ui.screens.auth.RegisterScreen
 import com.wattch.app.ui.screens.profile.ProfileScreen
 import com.wattch.app.ui.screens.profile.SettingsScreen
 
@@ -69,7 +69,6 @@ fun WattchApp() {
 
     val authState by authRepository.authState.collectAsStateWithLifecycle()
 
-    // Keep showing the animated loading screen until authentication is resolved.
     if (authState is AuthState.Checking) {
         WattchLoadingScreen()
         return
@@ -92,7 +91,6 @@ fun WattchApp() {
         } == true
     }
 
-    // Keep navigation in step with the auth state.
     LaunchedEffect(isLoggedIn) {
         val current = navController.currentBackStackEntry
             ?.destination
@@ -223,6 +221,7 @@ fun WattchApp() {
                     )
                 }
 
+                // NEW APPLIANCE
                 composable(ApplianceRoutes.NEW) {
                     ApplianceFormScreen(
                         onBack = {
@@ -341,7 +340,6 @@ fun WattchApp() {
             }
         }
 
-        // The bar glides up when you enter the main app and down when you leave it.
         AnimatedVisibility(
             visible = showBottomBar,
             modifier = Modifier.align(Alignment.BottomCenter),

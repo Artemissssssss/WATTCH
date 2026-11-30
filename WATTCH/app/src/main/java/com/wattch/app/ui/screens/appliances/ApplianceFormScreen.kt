@@ -1,6 +1,7 @@
 
 package com.wattch.app.ui.screens.appliances
 
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,7 +13,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -43,7 +43,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -53,8 +52,8 @@ import com.wattch.app.model.ApplianceCategory
 import com.wattch.app.model.ApplianceOwnership
 import com.wattch.app.model.ApplianceSuggestion
 import java.util.Locale
+import androidx.compose.foundation.text.KeyboardOptions
 
-// Colors are unchanged.
 private val FormPrimary = Color(0xFF16502E)
 private val FormPrimaryDeep = Color(0xFF0F3D23)
 private val FormSecondary = Color(0xFF2E8B34)
@@ -66,7 +65,7 @@ private val FormOutline = Color(0xFFE1E8E2)
 private val FormSecondaryText = Color(0xFF5B6B61)
 private val FormError = Color(0xFFC0392B)
 
-private const val FORM_RATE_PER_KWH = 11.80
+private const val FORM_RATE_PER_KWH = 15.55
 
 private val DisplayFont = FontFamily.SansSerif
 private val BodyFont = FontFamily.SansSerif
@@ -134,8 +133,6 @@ fun ApplianceFormScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(bottom = 28.dp)
         ) {
-
-            // HEADER
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -194,7 +191,6 @@ fun ApplianceFormScreen(
                 }
             }
 
-            // MAIN CONTENT
             Column(
                 modifier = Modifier.padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -246,8 +242,6 @@ fun ApplianceFormScreen(
                         }
                     }
                 } else {
-
-                    // QUICK FILL
                     Column(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
@@ -309,7 +303,6 @@ fun ApplianceFormScreen(
                         )
                     }
 
-                    // FORM CARD
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -323,8 +316,6 @@ fun ApplianceFormScreen(
                             .padding(20.dp),
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-
-                        // APPLIANCE NAME
                         LabeledField(
                             label = "Appliance name",
                             value = state.name,
@@ -335,7 +326,6 @@ fun ApplianceFormScreen(
                             error = state.nameError
                         )
 
-                        // CATEGORY
                         Column(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
@@ -366,7 +356,6 @@ fun ApplianceFormScreen(
                             state.categoryError?.let { ErrorLabel(it) }
                         }
 
-                        // OWNERSHIP
                         Column(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
@@ -443,7 +432,6 @@ fun ApplianceFormScreen(
                             )
                         }
 
-                        // WATTAGE AND QUANTITY
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -470,7 +458,6 @@ fun ApplianceFormScreen(
                             )
                         }
 
-                        // HOURS AND DAYS
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -497,7 +484,6 @@ fun ApplianceFormScreen(
                             )
                         }
 
-                        // LIVE MONTHLY ESTIMATE
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -555,7 +541,6 @@ fun ApplianceFormScreen(
                         ErrorLabel(it)
                     }
 
-                    // SAVE BUTTON
                     Button(
                         onClick = {
                             focusManager.clearFocus()
@@ -664,7 +649,6 @@ private fun FieldLabel(text: String) {
     )
 }
 
-/** Label + field + optional helper + optional error, kept together. */
 @Composable
 private fun LabeledField(
     label: String,
