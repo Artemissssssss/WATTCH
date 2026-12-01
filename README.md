@@ -51,34 +51,221 @@ WATTCH relies on internet connectivity to exchange data with Firebase. The speci
 
 Tenants can use the Android app over an internet-connected Wi-Fi network to access and synchronize their WATTCH records. Administrators can use the web dashboard over Wi-Fi to manage household records. The project configures Firebase SDKs, which perform the backend communication, but does not contain code that detects Wi-Fi or measures its power consumption or throughput (Fallis & Spachos, 2018).
 
-- Android Firebase Authentication and Firestore dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
-- Admin dashboard Firebase SDK initialization: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
-- Firestore live data listeners used by the admin dashboard: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L220-L356)
+**Exact Android dependencies - [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L50-L53), lines 50-53**
+
+```kotlin
+// Firebase
+implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+implementation("com.google.firebase:firebase-auth")
+implementation("com.google.firebase:firebase-firestore")
+```
+
+**Exact web Firebase initialization - [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20), lines 1-20**
+
+```javascript
+import { initializeApp } from "firebase/app";
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore";
+import { getFunctions } from "firebase/functions";
+
+const firebaseConfig = {
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+};
+
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const functions = getFunctions(app);
+```
+
+**Exact personal-record live listener - [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L222-L232), lines 222-232**
+
+```javascript
+personalCollectionNames.forEach((collectionName) => {
+  const recordsRef = collection(
+    db,
+    "users",
+    uid,
+    collectionName
+  );
+
+  const unsubscribe = onSnapshot(
+    recordsRef,
+    (snapshot) => {
+```
+
+**Exact room-record live listener - [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L281-L293), lines 281-293**
+
+```javascript
+roomCollectionNames.forEach((collectionName) => {
+  const recordsRef = collection(
+    db,
+    "households",
+    householdId,
+    "rooms",
+    roomId,
+    collectionName
+  );
+
+  const unsubscribe = onSnapshot(
+    recordsRef,
+    (snapshot) => {
+```
 
 ### 2. Cellular communication (4G LTE/5G)
 
 When a device has internet access through mobile data, tenants can use the Android app and administrators can access the web dashboard without Wi-Fi. This depends on the device, carrier, and network availability; WATTCH does not implement cellular-radio controls or identify whether a connection is 4G LTE or 5G. Switching between Wi-Fi and cellular is managed by the operating system, and network choice can affect device energy use (Deng, 2015).
 
-- Android app Firebase dependencies used for online data access: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
-- Firebase services initialized for the web dashboard: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
+**Exact Android mobile-data-compatible Firebase dependencies - [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L50-L53), lines 50-53**
+
+```kotlin
+implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+implementation("com.google.firebase:firebase-auth")
+implementation("com.google.firebase:firebase-firestore")
+```
+
+**Exact web Firebase exports - [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L16-L20), lines 16-20**
+
+```javascript
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const functions = getFunctions(app);
+```
 
 ### 3. Internet communication
 
 The Android app and web dashboard communicate with Firebase services over the internet. Firebase Authentication handles user identity, and Cloud Firestore stores and synchronizes application data. Firestore snapshot listeners in both clients provide updated records while connected (Firebase, n.d.-a, n.d.-b).
 
-- Android authentication and Firestore SDK dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
-- Android Firebase repository operations: [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L391-L513)
-- Admin web Firebase Authentication and Firestore initialization: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
-- Web dashboard Firestore synchronization: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L220-L356)
+**Exact Android Firestore listener - [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L391-L398), lines 391-398**
+
+```kotlin
+            .addSnapshotListener { snapshot, error ->
+
+                if (auth.currentUser?.uid != uid) {
+                    return@addSnapshotListener
+                }
+
+                // A failed profile read must NOT mark the repository ready.
+                if (error != null) {
+```
+
+**Exact web Firebase exports - [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L16-L20), lines 16-20**
+
+```javascript
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const functions = getFunctions(app);
+```
+
+**Exact web personal and room synchronization - [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L222-L232) and [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L281-L293), lines 222-232 and 281-293**
+
+```javascript
+const unsubscribe = onSnapshot(
+  recordsRef,
+  (snapshot) => {
+```
 
 ### 4. Cloud computing
 
 WATTCH uses Firebase Authentication, Cloud Firestore, and Firebase Cloud Functions as cloud services shared by the Android app and admin portal. Authentication identifies users, Firestore stores and synchronizes household information, and callable Cloud Functions perform privileged administrator operations.
 
-- Android Firebase Authentication and Firestore dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
-- Admin portal Firebase Authentication, Firestore, and Functions setup: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
-- Cloud Functions Firebase Admin SDK initialization: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L1-L14)
-- Callable administrator and super-administrator operations: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L153-L198)
+**Exact Android dependencies - [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L50-L53), lines 50-53**
+
+```kotlin
+implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+implementation("com.google.firebase:firebase-auth")
+implementation("com.google.firebase:firebase-firestore")
+```
+
+**Exact admin Firebase setup - [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L16-L20), lines 16-20**
+
+```javascript
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+export const functions = getFunctions(app);
+```
+
+**Exact Cloud Functions initialization - [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L1-L14), lines 1-14**
+
+```javascript
+const { setGlobalOptions } = require("firebase-functions");
+const { defineSecret } = require("firebase-functions/params");
+const { onCall, HttpsError } = require("firebase-functions/v2/https");
+
+const { initializeApp } = require("firebase-admin/app");
+const { getAuth } = require("firebase-admin/auth");
+const { getFirestore, FieldValue } = require("firebase-admin/firestore");
+
+setGlobalOptions({ maxInstances: 10 });
+
+initializeApp();
+
+const auth = getAuth();
+const db = getFirestore();
+```
+
+**Exact callable privileged operation - [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L153-L198), lines 153-198**
+
+```javascript
+exports.bootstrapSuperAdmin = onCall(async (request) => {
+  const uid = requireAuthentication(request);
+  requireRecentLogin(request);
+
+  if (uid !== SUPER_ADMIN_UID) {
+    throw new HttpsError(
+      "permission-denied",
+      "You are not authorized to initialize the Super Admin account.",
+    );
+  }
+
+  const userRef = db.collection(USERS_COLLECTION).doc(uid);
+  const snapshot = await userRef.get();
+
+  if (!snapshot.exists) {
+    throw new HttpsError(
+      "not-found",
+      "Your user profile does not exist. Create the user profile before continuing.",
+    );
+  }
+
+  const currentProfile = snapshot.data();
+
+  if (currentProfile.role === "superadmin") {
+    return {
+      success: true,
+      message: "Your account is already the Super Admin.",
+    };
+  }
+
+  await userRef.update({
+    role: "superadmin",
+    superAdminInitializedAt: FieldValue.serverTimestamp(),
+  });
+
+  return {
+    success: true,
+    message: "Super Admin access initialized successfully.",
+  };
+});
+
+/* =========================================
+   LIST HOUSEHOLDS
+========================================= */
+
+exports.listHouseholds = onCall(async (request) => {
+```
 
 ## Repository structure
 
