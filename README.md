@@ -45,93 +45,40 @@ Both applications share Firebase Authentication and Cloud Firestore data.
 
 ## Mobile computing concepts used
 
-The following concepts are implemented in the project. The file and line references identify the code that demonstrates each concept.
+WATTCH relies on internet connectivity to exchange data with Firebase. The specific network (Wi-Fi or cellular) is provided by the user's device and carrier; the application does not select or distinguish between network types.
 
-### 1. Mobile application and user-interface computing
+### 1. Wi-Fi communication
 
-The Android member app uses Jetpack Compose and lifecycle-aware UI state instead of a traditional XML-driven activity interface.
+Tenants can use the Android app over an internet-connected Wi-Fi network to access and synchronize their WATTCH records. Administrators can use the web dashboard over Wi-Fi to manage household records. The project configures Firebase SDKs, which perform the backend communication, but does not contain code that detects Wi-Fi or measures its power consumption or throughput (Fallis & Spachos, 2018).
 
-- Jetpack Compose screens and navigation: [WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt#L68-L145)
-- Lifecycle-aware reactive UI collection: [WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt#L70-L83)
-- Compose Material 3 components and bottom navigation: [WATTCH/app/src/main/java/com/wattch/app/navigation/PillNavBar.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/PillNavBar.kt)
+- Android Firebase Authentication and Firestore dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
+- Admin dashboard Firebase SDK initialization: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
+- Firestore live data listeners used by the admin dashboard: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L220-L356)
 
-### 2. State management and reactive programming
+### 2. Cellular communication (4G LTE/5G)
 
-Android repositories and ViewModels publish observable `StateFlow` values. Compose screens collect those values and automatically update when data, authentication, or processing state changes.
+When a device has internet access through mobile data, tenants can use the Android app and administrators can access the web dashboard without Wi-Fi. This depends on the device, carrier, and network availability; WATTCH does not implement cellular-radio controls or identify whether a connection is 4G LTE or 5G. Switching between Wi-Fi and cellular is managed by the operating system, and network choice can affect device energy use (Deng, 2015).
 
-- Authentication state: [WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt#L87-L90)
-- Appliance state: [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L43-L56)
-- Billing ViewModel state: [WATTCH/app/src/main/java/com/wattch/app/ui/screens/billing/BillingViewModel.kt](./WATTCH/app/src/main/java/com/wattch/app/ui/screens/billing/BillingViewModel.kt#L35-L44)
-- Lifecycle-aware screen collection: [WATTCH/app/src/main/java/com/wattch/app/ui/screens/billing/BillDetailScreen.kt](./WATTCH/app/src/main/java/com/wattch/app/ui/screens/billing/BillDetailScreen.kt#L85-L87)
+- Android app Firebase dependencies used for online data access: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
+- Firebase services initialized for the web dashboard: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
 
-### 3. Cloud computing and mobile backend services
+### 3. Internet communication
 
-WATTCH uses Firebase as the shared cloud backend for authentication, databases, role checks, and administrative operations.
+The Android app and web dashboard communicate with Firebase services over the internet. Firebase Authentication handles user identity, and Cloud Firestore stores and synchronizes application data. Firestore snapshot listeners in both clients provide updated records while connected (Firebase, n.d.-a, n.d.-b).
 
-- Firebase configuration for Android and web: [WATTCH/app/src/main/java/com/wattch/app/WattchApplication.kt](./WATTCH/app/src/main/java/com/wattch/app/WattchApplication.kt#L15-L27)
-- Firebase web initialization: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
-- Authenticated callable Cloud Functions: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L24-L100)
-- Super-admin and household administration functions: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L153-L198)
+- Android authentication and Firestore SDK dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
+- Android Firebase repository operations: [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L391-L513)
+- Admin web Firebase Authentication and Firestore initialization: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
+- Web dashboard Firestore synchronization: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L220-L356)
 
-### 4. Real-time mobile data synchronization
+### 4. Cloud computing
 
-The Android app and React portal listen to Firestore changes. Relevant screen and dashboard values are updated without manually restarting the application.
+WATTCH uses Firebase Authentication, Cloud Firestore, and Firebase Cloud Functions as cloud services shared by the Android app and admin portal. Authentication identifies users, Firestore stores and synchronizes household information, and callable Cloud Functions perform privileged administrator operations.
 
-- Android appliance profile and household listeners: [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L391-L513)
-- Android attendance listener: [WATTCH/app/src/main/java/com/wattch/app/data/AttendanceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/AttendanceRepository.kt#L404-L420)
-- Android consumption history listener: [WATTCH/app/src/main/java/com/wattch/app/data/ConsumptionRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ConsumptionRepository.kt#L242-L257)
-- Web personal, room, building-bill, and user listeners: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L220-L356)
-- Web authentication-state synchronization: [wattch-admin/src/hooks/useAuth.js](./wattch-admin/src/hooks/useAuth.js#L15-L50)
-
-### 5. Distributed systems and multi-user collaboration
-
-Data is partitioned by household, room, and signed-in user. The shared portal and Android client operate on the same distributed cloud records.
-
-- Profile-based household and room selection: [WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ApplianceRepository.kt#L410-L454)
-- Room and personal collection structure: [wattch-admin/src/services/dashboardService.js](./wattch-admin/src/services/dashboardService.js#L222-L312)
-- Role and account-state authorization: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L70-L100)
-
-### 6. Context-aware and adaptive mobile behavior
-
-The app detects whether the Android system has removed animations and adapts motion behavior for accessibility. Navigation also selects the appropriate route from authentication context.
-
-- Reduced-motion detection: [WATTCH/app/src/main/java/com/wattch/app/navigation/NavMotion.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/NavMotion.kt#L28-L42)
-- Motion preference applied to navigation transitions: [WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt#L83-L84)
-- Authentication-based route selection: [WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt](./WATTCH/app/src/main/java/com/wattch/app/navigation/WattchApp.kt#L94-L113)
-
-### 7. Mobile-local data and personalization
-
-Android `SharedPreferences` retains the remembered login email. Local settings also allow app behavior to persist on the device.
-
-- Login preference storage: [WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt#L81-L96)
-- Remember-me write/remove behavior: [WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt#L487-L490)
-- Remember-me UI state: [WATTCH/app/src/main/java/com/wattch/app/ui/screens/auth/LoginViewModel.kt](./WATTCH/app/src/main/java/com/wattch/app/ui/screens/auth/LoginViewModel.kt#L32-L48)
-- Local settings repository: [WATTCH/app/src/main/java/com/wattch/app/data/SettingsRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/SettingsRepository.kt#L24-L30)
-
-### 8. Mobile concurrency and asynchronous processing
-
-The application uses coroutines and application-scoped work for repository initialization and background state maintenance. Firestore and Firebase operations do not block Compose UI state directly.
-
-- Application coroutine scope: [WATTCH/app/src/main/java/com/wattch/app/WattchApplication.kt](./WATTCH/app/src/main/java/com/wattch/app/WattchApplication.kt#L10-L27)
-- Consumption repository initialization: [WATTCH/app/src/main/java/com/wattch/app/data/ConsumptionRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/ConsumptionRepository.kt#L65-L85)
-- Billing repository initialization: [WATTCH/app/src/main/java/com/wattch/app/data/BillingRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/BillingRepository.kt#L235-L277)
-
-### 9. Mobile data processing and resource-usage estimation
-
-The app processes appliance wattage, quantity, daily hours, and active days to estimate consumption and billing. This demonstrates mobile-side modeling and computation.
-
-- Appliance monthly kWh formula: [WATTCH/app/src/main/java/com/wattch/app/model/Appliance.kt](./WATTCH/app/src/main/java/com/wattch/app/model/Appliance.kt#L10-L27)
-- Daily, weekly, monthly, and yearly consumption calculations: [WATTCH/app/src/main/java/com/wattch/app/model/ConsumptionCalculations.kt](./WATTCH/app/src/main/java/com/wattch/app/model/ConsumptionCalculations.kt#L46-L60)
-- Electricity and other-charge billing calculations: [WATTCH/app/src/main/java/com/wattch/app/model/BillingCalculations.kt](./WATTCH/app/src/main/java/com/wattch/app/model/BillingCalculations.kt#L26-L48)
-
-### 10. Secure mobile access and identity management
-
-Firebase Authentication identifies users and role checks restrict household and administrative operations.
-
-- Active-user and role/profile loading: [WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt](./WATTCH/app/src/main/java/com/wattch/app/data/AuthRepository.kt#L95-L110)
-- Recent-login security checks: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L28-L52)
-- Household administrator authorization: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L70-L100)
-- Mandatory password-change handling in the React portal: [wattch-admin/src/hooks/useAuth.js](./wattch-admin/src/hooks/useAuth.js#L15-L50)
+- Android Firebase Authentication and Firestore dependencies: [WATTCH/app/build.gradle.kts](./WATTCH/app/build.gradle.kts#L45-L53)
+- Admin portal Firebase Authentication, Firestore, and Functions setup: [wattch-admin/src/services/firebase/firebase.js](./wattch-admin/src/services/firebase/firebase.js#L1-L20)
+- Cloud Functions Firebase Admin SDK initialization: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L1-L14)
+- Callable administrator and super-administrator operations: [wattch-admin/functions/index.js](./wattch-admin/functions/index.js#L153-L198)
 
 ## Repository structure
 
